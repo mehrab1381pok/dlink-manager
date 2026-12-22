@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مدیریت مودم DWR-930M</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- Confirmation Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="modal-title">تأیید عملیات</h3>
+      <p id="modal-message"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-ghost">انصراف</button>
+        <button id="modal-confirm" class="btn btn-danger">تأیید</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <section id="view-login" class="login-screen">
+    <div class="login-card">
+      <div class="brand-badge">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+          <circle cx="12" cy="20" r="1.2" fill="currentColor" />
+        </svg>
+      </div>
+      <h1>مدیریت مودم DWR-930M</h1>
+      <p class="subtitle">پنل مدرن و فارسی مودم جیبی دی‌لینک</p>
+
+      <div class="form-group">
+        <label for="login-ip">آدرس IP مودم</label>
+        <input id="login-ip" type="text" dir="ltr" placeholder="192.168.0.1" value="192.168.0.1" />
+      </div>
+      <div class="form-group">
+        <label for="login-user">نام کاربری</label>
+        <input id="login-user" type="text" dir="ltr" placeholder="admin" value="admin" />
+      </div>
+      <div class="form-group">
+        <label for="login-pass">رمز عبور ادمین</label>
+        <div class="input-with-btn">
+          <input id="login-pass" type="password" dir="ltr" placeholder="••••••••" />
+          <button type="button" class="icon-btn" id="toggle-login-pass" title="نمایش رمز">👁</button>
+        </div>
+      </div>
+
+      <label class="switch-row compact">
+        <span>ذخیره رمز فقط روی این گوشی</span>
+        <input id="login-save-pass" type="checkbox" class="toggle" />
+      </label>
+
+      <button id="btn-login" class="btn btn-primary btn-block">ورود به مودم</button>
+      <button id="btn-demo" class="btn btn-ghost btn-block mt-8">تست / پیش‌نمایش آفلاین (Demo Mode)</button>
+      <p id="login-error" class="error-text hidden"></p>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <div id="view-app" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-title-wrap">
+        <button id="btn-back-sub" class="icon-btn hidden" aria-label="بازگشت">→</button>
+        <div>
+          <div id="topbar-title" class="topbar-title">داشبورد</div>
+          <div id="topbar-sub" class="topbar-sub">متصل به D-Link DWR-930M</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="demo-pill" class="pill hidden">حالت آزمایشی</span>
+        <button id="btn-refresh" class="icon-btn" title="بروزرسانی">↻</button>
+        <button id="btn-theme" class="icon-btn" title="تغییر تم">◐</button>
+      </div>
+    </header>
+
+    <main id="content" class="content-area">
+      <!-- Dynamic sections rendered cleanly by app.js -->
+    </main>
+
+    <nav class="bottom-nav" aria-label="منوی اصلی">
+      <button class="nav-item active" data-tab="dashboard">
+        <span class="nav-icon">⌂</span>
+        <span class="nav-label">داشبورد</span>
+      </button>
+      <button class="nav-item" data-tab="sms">
+        <span class="nav-icon">✉</span>
+        <span class="nav-label">پیامک</span>
+      </button>
+      <button class="nav-item" data-tab="ussd">
+        <span class="nav-icon">＃</span>
+        <span class="nav-label">USSD</span>
+      </button>
+      <button class="nav-item" data-tab="wifi">
+        <span class="nav-icon">((•))</span>
+        <span class="nav-label">وای‌فای</span>
+      </button>
+      <button class="nav-item" data-tab="more">
+        <span class="nav-icon">≡</span>
+        <span class="nav-label">بیشتر</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
